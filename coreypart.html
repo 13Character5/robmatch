@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Matching Game</title>
-  <style>
-    #game {
+  <style type="module">
+  #game {
   display: grid;
   grid-template-columns: repeat(4, 80px);
   grid-template-rows: repeat(3, 80px);
@@ -21,89 +22,110 @@
     
   </style>
 </head>
+
 <body>
 
-<h1>Matching Game</h1>
-<div id="game"></div>
-<h2>Time Left: <span id="timer">300</span> seconds</h2>
+  <h1>Matching Game</h1>
+  <div id="game"></div>
+  <h2>Time Left: <span id="timer">300</span> seconds</h2>
 
-<script>
-const cards = ["3", "2", "1",
-               "3", "2", "1",
-               "4", "5", "6",
-               "4", "5", "6"];
+  <script type="module" src="js/signin.js"></script>
+  <script>
+
+    const cards =
+      ["3", "2", "1",
+        "3", "2", "1",
+        "4", "5", "6",
+        "4", "5", "6"];
 
 
-let firstCard = null;
-let secondCard = null;
-let matches = 0;
-let seconds = 300;
-let timerStarted = false;
-let timer;
+    let firstCard = null;
+    let secondCard = null;
+    let matches = 0;
+    let seconds = 300;
+    let timerStarted = false;
+    let timer;
 
-cards.sort(() => Math.random() - 0.5);
+    cards.sort(() => Math.random() - 0.5);
 
-const game = document.getElementById("game");
+    const game = document.getElementById("game");
 
-cards.forEach((play) => {
-  const card = document.createElement("button");
+    cards.forEach((play) => {
+      const card = document.createElement("button");
 
-  card.className = "card";
-  card.textContent = "?";
+      card.className = "card";
+      card.textContent = "?";
 
-  card.onclick = function() {
-    startTimer();
-    if (card.textContent !== "?") return;
-    if (secondCard !== null) return;
+      card.onclick = function () {
+        startTimer();
+        if (card.textContent !== "?") return;
+        if (secondCard !== null) return;
 
-    card.textContent = play;
+        card.textContent = play;
 
-    if (firstCard === null) {
-      firstCard = card;
-    } else {
-      secondCard = card;
+        if (firstCard === null) {
+          firstCard = card;
+        } else {
+          secondCard = card;
 
-      if (firstCard.textContent ===
-          secondCard.textContent) {
-        matches++;
-        firstCard = null;
-        secondCard = null;
+          if (firstCard.textContent ===
+            secondCard.textContent) {
+            matches++;
+            firstCard = null;
+            secondCard = null;
 
-        if (matches === 6) {
-            clearInterval(timer);
-          alert("You won!");
+            if (matches === 6) {
+              clearInterval(timer);
+              gameOver = true;
+              saveScore()
+                .then(() => {
+                  alert(
+                    "Congratulations! You won!\n" +
+                    "Time remaining: " + seconds +
+                    " seconds\n" +
+                    "Your score: " + seconds +
+                    "\nScore saved successfully!"
+                  );
+                })
+                .catch(() => {
+                  alert(
+                    "You won, but your score could not be saved."
+                  );
+                });
+            }
+          } else {
+            setTimeout(() => {
+              firstCard.textContent = "?";
+              secondCard.textContent = "?";
+              firstCard = null;
+              secondCard = null;
+            }, 1000);
+          }
         }
-      } else {
-        setTimeout(() => {
-          firstCard.textContent = "?";
-          secondCard.textContent = "?";
-          firstCard = null;
-          secondCard = null;
+      };
+
+      game.appendChild(card);
+    });
+    function startTimer() {
+      if (timerStarted === false) {
+        timerStarted = true;
+
+        timer = setInterval(() => {
+          seconds--;
+
+          document.getElementById("timer").textContent = seconds;
+
+          if (seconds === 0) {
+            clearInterval(timer);
+            alert("Time's up! You lost!");
+          }
+
         }, 1000);
       }
     }
-  };
 
-  game.appendChild(card);
-});
-function startTimer() {
-  if (timerStarted === false) {
-    timerStarted = true;
 
-    timer = setInterval(() => {
-      seconds--;
-
-      document.getElementById("timer").textContent = seconds;
-
-      if (seconds === 0) {
-        clearInterval(timer);
-        alert("Time's up! You lost!");
-      }
-
-    }, 1000);
-  }
-}
-</script>
-
+  </script>
 </body>
+
 </html>
