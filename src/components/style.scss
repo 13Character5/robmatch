@@ -1,0 +1,16 @@
+$cardSize:100px;
+#game {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(3, 80px);
+  gap: 10px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.card {
+  width: $cardSize;
+  height: $cardSize;
+  font-size: 35px;
+  cursor: pointer;
+}

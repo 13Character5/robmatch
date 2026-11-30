@@ -1,0 +1,62 @@
+#!/bin/sh
+usage() {
+	>&2 printf "usage: %s url [path]\\n" "$(basename "$0")"
+	exit 1
+}
+
+test $# -lt 1 && usage
+
+export SRC="${2:-./src}"
+export SHARE="${MKWSTHEMEDIR:-${SRC}/share}"
+export LANG=en_US.UTF-8
+
+
+if ! test -f "${SRC}"/index.upphtml
+then
+	>&2 printf "no index.upphtml file found\\n"
+	exit 1
+fi
+
+for t in $(find . -path ./share -prune -o -name "*.upphtml" -print)
+do
+	printf "Making "${t%.upphtml}".html\n"
+	pp "${SHARE}"/l.upphtml "${t}" "$1" > \
+		"${t%.upphtml}".html
+done
+
+printf "Making sitemap.xml\n"
+pp "${SHARE}"/sitemap.uppxml "$1" > sitemap.xml
+
+printf "Updating RSS feed\n"
+pp "${SHARE}"/feed.uppxml "$1" > feed.xml
+
+if [ ! -d "${SRC}"/output ];
+then
+	mkdir "${SRC}"/output
+fi
+if [ -d "${SRC}"/assets ];
+then
+	if [ ! -d "${SRC}"/output/assets ]; then
+		mkdir "${SRC}"/output/assets
+	fi
+	cp -r "${SRC}"/assets/* "${SRC}"/output/assets
+fi
+
+printf "Making folders\n"
+for t in $(find . -type d ! -path "./output*" ! -path "./pp" ! -path "./bin" ! -path "./share" ! -path "." ! -path "./.*" ! -path "./builds")
+do
+	if [ ! -d output/${t#./} ]; then
+		mkdir output/${t#./}
+	fi
+done
+
+printf "Collecting output\n"
+for t in $(find . -name "*.html" ! -path "./output/*" -o -name "*.xml" ! -path "./output/*")
+do
+	t=${t#./}
+	mv $t output/$t
+done
+if [ -e "${SRC}"/robots.txt ];
+then
+	cp "${SRC}"/robots.txt "${SRC}"/output
+fi
