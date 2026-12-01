@@ -6,7 +6,7 @@ usage() {
 
 test $# -lt 1 && usage
 
-export SRC="${2:-./src}"
+export SRC="${2:-.}"
 export SHARE="${MKWSTHEMEDIR:-${SRC}/share}"
 export LANG=en_US.UTF-8
 
@@ -24,12 +24,6 @@ do
 		"${t%.upphtml}".html
 done
 
-printf "Making sitemap.xml\n"
-pp "${SHARE}"/sitemap.uppxml "$1" > sitemap.xml
-
-printf "Updating RSS feed\n"
-pp "${SHARE}"/feed.uppxml "$1" > feed.xml
-
 if [ ! -d "${SRC}"/output ];
 then
 	mkdir "${SRC}"/output
@@ -41,6 +35,13 @@ then
 	fi
 	cp -r "${SRC}"/assets/* "${SRC}"/output/assets
 fi
+if [ -d "${SRC}"/scripts ];
+then
+	if [ ! -d "${SRC}"/output/scripts ]; then
+		mkdir "${SRC}"/output/scripts
+	fi
+	cp -r "${SRC}"/scripts/* "${SRC}"/output/scripts
+fi
 
 printf "Making folders\n"
 for t in $(find . -type d ! -path "./output*" ! -path "./pp" ! -path "./bin" ! -path "./share" ! -path "." ! -path "./.*" ! -path "./builds")
@@ -51,7 +52,7 @@ do
 done
 
 printf "Collecting output\n"
-for t in $(find . -name "*.html" ! -path "./output/*" -o -name "*.xml" ! -path "./output/*")
+for t in $(find . -name "*.html" ! -path "./output/*")
 do
 	t=${t#./}
 	mv $t output/$t

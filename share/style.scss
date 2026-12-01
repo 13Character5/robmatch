@@ -1,4 +1,18 @@
 $cardSize:100px;
+@import url("https://mshaugh.github.io/nerdfont-webfonts/build/iosevka.css");
+body{
+	font-family:'Iosevka NF';
+    color:white;
+    background-color:black;
+    text-align:center;
+    margin:0;
+}
+header{
+    background-color:red;
+}
+h1{
+    margin:0;
+}
 #game {
   display: grid;
   grid-template-columns: repeat(4, 80px);
