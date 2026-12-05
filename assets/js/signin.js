@@ -39,7 +39,6 @@ console.log("Firebase authentication successful!");
 
 // Save game score
 export async function saveScore(username, seconds, matches, mismatches) {
-
   const gameData = {
     username: username,
     userId: userId,

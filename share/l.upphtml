@@ -17,6 +17,9 @@ sass "${SHARE:?no theme directory set}"/style.scss
 <body>
 <header>
 	<nav>
+#!
+# TODO: find a way to make this dynamic
+#!
 		<a href=/>home</a>
 		<a href=/rulebook.html>rules</a>
 		<a href=/game.html>game</a>
@@ -25,7 +28,7 @@ sass "${SHARE:?no theme directory set}"/style.scss
 </header>
 <main>
 #!
-sed '/"<!-- Begin softshell page config -->"/,/"<!-- End softshell page config -->"/d' "$(pp "$1")"
+pp "$1"
 #!
 </main>
 <br>

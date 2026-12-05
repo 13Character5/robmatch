@@ -6,6 +6,10 @@ usage() {
 
 test $# -lt 1 && usage
 
+test pp || {
+    echo "pp not found, please compile first or grab a binary here: https://rustredriver.com/softshell.html"
+}
+
 export SRC="${2:-.}"
 export SHARE="${MKWSTHEMEDIR:-${SRC}/share}"
 export LANG=en_US.UTF-8
@@ -43,6 +47,8 @@ do
 	fi
 done
 
+
+find . -name "*.html" | xargs sed -i -e '/<!-- Begin softshell page config -->/,/<!-- End softshell page config -->/d'
 printf "Collecting output\n"
 for t in $(find . -name "*.html" ! -path "./output/*")
 do
