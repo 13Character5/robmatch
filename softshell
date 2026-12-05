@@ -35,14 +35,6 @@ then
 	fi
 	cp -r "${SRC}"/assets/* "${SRC}"/output/assets
 fi
-if [ -d "${SRC}"/scripts ];
-then
-	if [ ! -d "${SRC}"/output/scripts ]; then
-		mkdir "${SRC}"/output/scripts
-	fi
-	cp -r "${SRC}"/scripts/* "${SRC}"/output/scripts
-fi
-
 printf "Making folders\n"
 for t in $(find . -type d ! -path "./output*" ! -path "./pp" ! -path "./bin" ! -path "./share" ! -path "." ! -path "./.*" ! -path "./builds")
 do

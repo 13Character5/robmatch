@@ -1,9 +1,13 @@
 <!DOCTYPE html>
+#!
+    pageTitle=`sed -n 's/.*<pageTitle>\(.*\)<\/pageTitle>.*/\1/ip;T;q' "$1"`
+#!
 <html lang=${LANG%%_*}>
     <head>
         <base href=/>
 <meta charset=${LANG##*.}>
 <meta name=viewport content='width=device-width, initial-scale=1'>
+<title>${pageTitle} </title>
     </head>
 <style>
 #!
@@ -17,11 +21,11 @@ sass "${SHARE:?no theme directory set}"/style.scss
 		<a href=/rulebook.html>rules</a>
 		<a href=/game.html>game</a>
 	</nav>
-    <h1>robmatch</h1>
+    <h1>${pageTitle}</h1>
 </header>
 <main>
 #!
-pp "$1"
+sed '/"<!-- Begin softshell page config -->"/,/"<!-- End softshell page config -->"/d' "$(pp "$1")"
 #!
 </main>
 <br>
