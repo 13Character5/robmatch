@@ -5,14 +5,22 @@ const usernameInput = document.getElementById("username");
 const startButton = document.getElementById("startButton");
 const game = document.getElementById("game");
 const timerDisplay = document.getElementById("timer");
+const difficultySelect = document.getElementById("difficulty");
 
 // Original cards
-const originalCards = [
-    "3", "2", "1", "7",
-    "3", "2", "1", "7",
-    "4", "5", "6", "8",
-    "4", "5", "6", "8",
-];
+function generateCards(){
+    let ogCards = [];
+    let amount = (difficultySelect.selectedIndex+3)**2;
+    let step =1.0;
+    for(let i=0;i<amount;i++){
+        ogCards[i]=Math.floor(step);
+        step+=.5;
+    }
+    if(amount % 2 !=0){
+        ogCards.pop();
+    }
+    return ogCards;
+}
 
 // Game variables
 let cards = [];
@@ -28,32 +36,23 @@ let playerUsername = "";
 
 // Fisher-Yates Shuffle Algorithm
 function fisherYatesShuffle(array) {
-
     for (let i = array.length - 1; i > 0; i--) {
-
         const j = Math.floor(Math.random() * (i + 1));
-
         // Swap the two cards
         [array[i], array[j]] = [array[j], array[i]];
     }
-
     return array;
 }
 
 // Start a new game
 function startGame() {
-
     playerUsername = usernameInput.value.trim().toUpperCase();
-
     // Check username
     if (!/^[A-Z]{3}$/.test(playerUsername)) {
-
         alert("Please enter exactly 3 letters for your username!");
-
         usernameInput.focus();
         return;
     }
-
     // Reset game variables
     clearInterval(timer);
 
@@ -70,14 +69,16 @@ function startGame() {
     timerDisplay.textContent = seconds;
 
     // Shuffle a fresh copy of the original cards
+    let originalCards = generateCards()
     cards = fisherYatesShuffle([...originalCards]);
+    console.log(cards);
 
     // Clear the old cards
     game.innerHTML = "";
-
+    let cardStep =0;
     // Display shuffled cards
     cards.forEach((play) => {
-
+        cardStep++;
         const card = document.createElement("button");
 
         card.className = "card";
@@ -101,10 +102,7 @@ function startGame() {
 
                 secondCard = card;
 
-                if (
-                    firstCard.textContent ===
-                    secondCard.textContent
-                ) {
+                if ( firstCard.textContent === secondCard.textContent) {
 
                     matches++;
 
@@ -112,7 +110,7 @@ function startGame() {
                     secondCard = null;
 
                     // Check if all pairs are matched
-                    if (matches === 6) {
+                    if (matches === cards.length/2) {
 
                         clearInterval(timer);
                         gameOver = true;
@@ -167,6 +165,10 @@ function startGame() {
         };
 
         game.appendChild(card);
+        if(cardStep === difficultySelect.selectedIndex+3){
+            game.appendChild(document.createElement("br"));
+            cardStep=0;
+        }
 
     });
 

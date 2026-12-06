@@ -1,24 +1,62 @@
 <!-- Begin softshell page config -->
 <pageTitle>Robmatch</pageTitle>
 <!-- End softshell page config -->
+<style>
+#!
+    cardSize="100px";
+#!
+#game {
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .card {
+        margin: 10px;
+        width:${cardSize};
+        height:${cardSize};
+        font-size: 35px;
+        cursor: pointer;
+    }
+
+    #username {
+        padding: 10px;
+        font-size: 18px;
+        width: 100px;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    #startButton {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 10px;
+    }
+</style>
 <div>
-        <label for="username">
-            Enter your 3-letter username:
-        </label>
+    <label for="username"> Enter your 3-letter username: </label>
+    <input type="text" id="username" maxlength="3" placeholder="ABC">
 
-        <input type="text" id="username" maxlength="3" placeholder="ABC">
-
-        <button id="startButton">Start Game</button>
+    <button id="startButton">Start Game</button>
+    <div>
+        <label for=difficulty>Difficulty</label>
+        <select name=diffpicker id=difficulty>
+            <option value=trivial>Trivial (3x3)</option>
+            <option value=easy selected=selected>Easy (4x4)</option>
+            <option value=med>Medium (5x5)</option>
+            <option value=hard>Hard (6x6)</option>
+        </select>
     </div>
+</div>
 
-    <h2>
-        Time Left: <span id="timer">300</span> seconds
-    </h2>
+<h2>
+    Time Left: <span id="timer">300</span> seconds
+</h2>
 
-    <div id="game"></div>
+<div id="game"></div>
 
-    <script type="module">
+<script type="module">
 #!
     cat game.js
 #!
-    </script>
+</script>
