@@ -1,5 +1,0 @@
-services:
-  softshell:
-    build: .
-    volumes:
-      - ./output:/app/output
