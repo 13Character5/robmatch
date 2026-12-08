@@ -7,6 +7,7 @@ const usernameInput = document.getElementById("username");
 const startButton = document.getElementById("startButton");
 const game = document.getElementById("game");
 const timerDisplay = document.getElementById("timer");
+const lifeDisplay = document.getElementById("lives");
 const difficultySelect = document.getElementById("difficulty");
 
 // Original cards
@@ -84,7 +85,14 @@ function startGame() {
         const card = document.createElement("button");
 
         card.className = "card";
-        card.textContent = "?";
+        card.textContent = play;
+        let finishedSpawn = false;
+        let cardTimer = setInterval(() => {
+            if (!finishedSpawn) {
+                finishedSpawn = true;
+                card.textContent = "?";
+            }
+        }, 1000);
 
         card.onclick = function() {
 
@@ -122,14 +130,14 @@ function startGame() {
                             });
                     }
                 } else {
-                    if (mismatches >= 3) {
-                        gameOver = true;
-                        startButton.disabled = false;
-                        alert("You used all your attempts. You lost!");
-                    } else {
-                        mismatches++;
-                    }
                     setTimeout(() => {
+                        if (mismatches >= 3) {
+                            gameOver = true;
+
+                        } else {
+                            mismatches++;
+                        }
+                        lifeDisplay.textContent = 4 - mismatches;
                         firstCard.textContent = "?";
                         secondCard.textContent = "?";
                         firstCard = null;
@@ -157,6 +165,11 @@ function startTimer() {
         timer = setInterval(() => {
             if (!gameOver) {
                 seconds--;
+            } else {
+                clearInterval(timer);
+                startButton.disabled = false;
+                alert("You used all your attempts. You lost!");
+                lifeDisplay.textContent = 0;
             }
             timerDisplay.textContent = seconds;
             if (seconds <= 0 && !gameOver) {
