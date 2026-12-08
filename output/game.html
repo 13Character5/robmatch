@@ -36,32 +36,32 @@ h1 {
 <main>
 <style>
 #game {
-        justify-content: center;
-        margin: 0 auto;
-    }
+    justify-content: center;
+    margin: 0 auto;
+}
 
-    .card {
-        margin: 10px;
-        width:100px;
-        height:100px;
-        font-size: 35px;
-        cursor: pointer;
-    }
+.card {
+    margin: 10px;
+    width:100px;
+    height:100px;
+    font-size: 35px;
+    cursor: pointer;
+}
 
-    #username {
-        padding: 10px;
-        font-size: 18px;
-        width: 100px;
-        text-align: center;
-        text-transform: uppercase;
-    }
+#username {
+    padding: 10px;
+    font-size: 18px;
+    width: 100px;
+    text-align: center;
+    text-transform: uppercase;
+}
 
-    #startButton {
-        padding: 10px 20px;
-        font-size: 16px;
-        cursor: pointer;
-        margin: 10px;
-    }
+#startButton {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
 </style>
 <div>
     <label for=username> Enter your 3-letter username: </label>
@@ -79,14 +79,14 @@ h1 {
     </div>
 </div>
 
-<h2>
-    Time Left: <span id=timer>300</span> seconds
-</h2>
+<h2 id=timer> Time Left: <span id=timer>300</span> seconds </h2>
 
 <div id=game></div>
 
 <script type=module>
-import { saveScore } from "./assets/js/signin.js";
+import {
+    saveScore
+} from "./assets/js/signin.js";
 
 // Get HTML elements
 const usernameInput = document.getElementById("username");
@@ -96,15 +96,15 @@ const timerDisplay = document.getElementById("timer");
 const difficultySelect = document.getElementById("difficulty");
 
 // Original cards
-function generateCards(){
+function generateCards() {
     let ogCards = [];
-    let amount = (difficultySelect.selectedIndex+3)**2;
-    let step =1.0;
-    for(let i=0;i<amount;i++){
-        ogCards[i]=Math.floor(step);
-        step+=.5;
+    let amount = (difficultySelect.selectedIndex + 3) ** 2;
+    let step = 1.0;
+    for (let i = 0; i < amount; i++) {
+        ogCards[i] = Math.floor(step);
+        step += .5;
     }
-    if(amount % 2 !=0){
+    if (amount % 2 != 0) {
         ogCards.pop();
     }
     return ogCards;
@@ -163,7 +163,7 @@ function startGame() {
 
     // Clear the old cards
     game.innerHTML = "";
-    let cardStep =0;
+    let cardStep = 0;
     // Display shuffled cards
     cards.forEach((play) => {
         cardStep++;
@@ -183,14 +183,10 @@ function startGame() {
             card.textContent = play;
 
             if (firstCard === null) {
-
                 firstCard = card;
-
             } else {
-
                 secondCard = card;
-
-                if ( firstCard.textContent === secondCard.textContent) {
+                if (firstCard.textContent === secondCard.textContent) {
 
                     matches++;
 
@@ -198,64 +194,41 @@ function startGame() {
                     secondCard = null;
 
                     // Check if all pairs are matched
-                    if (matches === cards.length/2) {
+                    if (matches === cards.length / 2) {
 
                         clearInterval(timer);
                         gameOver = true;
 
-                        saveScore(
-                                playerUsername,
-                                seconds,
-                                matches,
-                                mismatches
-                            )
-                            .then(() => {
-
-                                alert(
-                                    "Congratulations, " +
-                                    playerUsername + "!\n" +
-                                    "You won!\n" +
-                                    "Time remaining: " +
-                                    seconds + " seconds\n" +
-                                    "Your score: " + seconds +
-                                    "\nScore saved successfully!"
-                                );
-
+                        saveScore(playerUsername, seconds, matches, mismatches).then(() => {
+                                alert("Congratulations, " + playerUsername + "!\n" + "You won!\n" + "Time remaining: " + seconds + " seconds\n" + "Your score: " + seconds + "\nScore saved successfully!");
                             })
                             .catch((error) => {
-
                                 console.error(error);
-
-                                alert(
-                                    "You won, but your score could not be saved."
-                                );
-
+                                alert("You won, but your score could not be saved.");
                             });
-
                     }
-
                 } else {
-
-                    mismatches++;
-
+                    if (mismatches >= 3) {
+                        gameOver = true;
+                        startButton.disabled = false;
+                        alert("You used all your attempts. You lost!");
+                    } else {
+                        mismatches++;
+                    }
                     setTimeout(() => {
-
                         firstCard.textContent = "?";
                         secondCard.textContent = "?";
-
                         firstCard = null;
                         secondCard = null;
-
                     }, 1000);
-
                 }
             }
         };
 
         game.appendChild(card);
-        if(cardStep === difficultySelect.selectedIndex+3){
+        if (cardStep === difficultySelect.selectedIndex + 3) {
             game.appendChild(document.createElement("br"));
-            cardStep=0;
+            cardStep = 0;
         }
 
     });
@@ -265,28 +238,19 @@ function startGame() {
 
 // Start timer when first card is clicked
 function startTimer() {
-
     if (!timerStarted) {
-
         timerStarted = true;
-
         timer = setInterval(() => {
-
-            seconds--;
-
+            if (!gameOver) {
+                seconds--;
+            }
             timerDisplay.textContent = seconds;
-
-            if (seconds <= 0) {
-
+            if (seconds <= 0 && !gameOver) {
                 clearInterval(timer);
-
                 gameOver = true;
                 startButton.disabled = false;
-
                 alert("Time's up! You lost!");
-
             }
-
         }, 1000);
     }
 }
@@ -298,7 +262,7 @@ startButton.addEventListener("click", startGame);
 <br>
 <footer>
 		<img src=/assets/img/buttons/bestdesktop.gif height=31></img>		<img src=/assets/img/buttons/drp88x31.gif height=31></img>		<img src=/assets/img/buttons/flash.gif height=31></img>		<img src=/assets/img/buttons/handcoded.gif height=31></img>		<img src=/assets/img/buttons/made_with_evi.gif height=31></img>		<img src=/assets/img/buttons/NoAi_08.svg height=31></img>		<img src=/assets/img/buttons/powered-by-linux.png height=31></img>		<img src=/assets/img/buttons/sothosNow.png height=31></img><p>page compiled with <a href=https://codeberg.org/kalviter/softshell>softshell</a>
-12026-12-06 at 01:01:30 EST
+12026-12-07 at 18:07:49 EST
 </p>
 </footer>
 </body>

@@ -1,4 +1,6 @@
-import { saveScore } from "./assets/js/signin.js";
+import {
+    saveScore
+} from "./assets/js/signin.js";
 
 // Get HTML elements
 const usernameInput = document.getElementById("username");
@@ -8,15 +10,15 @@ const timerDisplay = document.getElementById("timer");
 const difficultySelect = document.getElementById("difficulty");
 
 // Original cards
-function generateCards(){
+function generateCards() {
     let ogCards = [];
-    let amount = (difficultySelect.selectedIndex+3)**2;
-    let step =1.0;
-    for(let i=0;i<amount;i++){
-        ogCards[i]=Math.floor(step);
-        step+=.5;
+    let amount = (difficultySelect.selectedIndex + 3) ** 2;
+    let step = 1.0;
+    for (let i = 0; i < amount; i++) {
+        ogCards[i] = Math.floor(step);
+        step += .5;
     }
-    if(amount % 2 !=0){
+    if (amount % 2 != 0) {
         ogCards.pop();
     }
     return ogCards;
@@ -75,7 +77,7 @@ function startGame() {
 
     // Clear the old cards
     game.innerHTML = "";
-    let cardStep =0;
+    let cardStep = 0;
     // Display shuffled cards
     cards.forEach((play) => {
         cardStep++;
@@ -95,14 +97,10 @@ function startGame() {
             card.textContent = play;
 
             if (firstCard === null) {
-
                 firstCard = card;
-
             } else {
-
                 secondCard = card;
-
-                if ( firstCard.textContent === secondCard.textContent) {
+                if (firstCard.textContent === secondCard.textContent) {
 
                     matches++;
 
@@ -110,64 +108,41 @@ function startGame() {
                     secondCard = null;
 
                     // Check if all pairs are matched
-                    if (matches === cards.length/2) {
+                    if (matches === cards.length / 2) {
 
                         clearInterval(timer);
                         gameOver = true;
 
-                        saveScore(
-                                playerUsername,
-                                seconds,
-                                matches,
-                                mismatches
-                            )
-                            .then(() => {
-
-                                alert(
-                                    "Congratulations, " +
-                                    playerUsername + "!\n" +
-                                    "You won!\n" +
-                                    "Time remaining: " +
-                                    seconds + " seconds\n" +
-                                    "Your score: " + seconds +
-                                    "\nScore saved successfully!"
-                                );
-
+                        saveScore(playerUsername, seconds, matches, mismatches).then(() => {
+                                alert("Congratulations, " + playerUsername + "!\n" + "You won!\n" + "Time remaining: " + seconds + " seconds\n" + "Your score: " + seconds + "\nScore saved successfully!");
                             })
                             .catch((error) => {
-
                                 console.error(error);
-
-                                alert(
-                                    "You won, but your score could not be saved."
-                                );
-
+                                alert("You won, but your score could not be saved.");
                             });
-
                     }
-
                 } else {
-
-                    mismatches++;
-
+                    if (mismatches >= 3) {
+                        gameOver = true;
+                        startButton.disabled = false;
+                        alert("You used all your attempts. You lost!");
+                    } else {
+                        mismatches++;
+                    }
                     setTimeout(() => {
-
                         firstCard.textContent = "?";
                         secondCard.textContent = "?";
-
                         firstCard = null;
                         secondCard = null;
-
                     }, 1000);
-
                 }
             }
         };
 
         game.appendChild(card);
-        if(cardStep === difficultySelect.selectedIndex+3){
+        if (cardStep === difficultySelect.selectedIndex + 3) {
             game.appendChild(document.createElement("br"));
-            cardStep=0;
+            cardStep = 0;
         }
 
     });
@@ -177,28 +152,19 @@ function startGame() {
 
 // Start timer when first card is clicked
 function startTimer() {
-
     if (!timerStarted) {
-
         timerStarted = true;
-
         timer = setInterval(() => {
-
-            seconds--;
-
+            if (!gameOver) {
+                seconds--;
+            }
             timerDisplay.textContent = seconds;
-
-            if (seconds <= 0) {
-
+            if (seconds <= 0 && !gameOver) {
                 clearInterval(timer);
-
                 gameOver = true;
                 startButton.disabled = false;
-
                 alert("Time's up! You lost!");
-
             }
-
         }, 1000);
     }
 }

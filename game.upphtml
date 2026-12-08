@@ -6,32 +6,32 @@
     cardSize="100px";
 #!
 #game {
-        justify-content: center;
-        margin: 0 auto;
-    }
+    justify-content: center;
+    margin: 0 auto;
+}
 
-    .card {
-        margin: 10px;
-        width:${cardSize};
-        height:${cardSize};
-        font-size: 35px;
-        cursor: pointer;
-    }
+.card {
+    margin: 10px;
+    width:${cardSize};
+    height:${cardSize};
+    font-size: 35px;
+    cursor: pointer;
+}
 
-    #username {
-        padding: 10px;
-        font-size: 18px;
-        width: 100px;
-        text-align: center;
-        text-transform: uppercase;
-    }
+#username {
+    padding: 10px;
+    font-size: 18px;
+    width: 100px;
+    text-align: center;
+    text-transform: uppercase;
+}
 
-    #startButton {
-        padding: 10px 20px;
-        font-size: 16px;
-        cursor: pointer;
-        margin: 10px;
-    }
+#startButton {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
 </style>
 <div>
     <label for="username"> Enter your 3-letter username: </label>
@@ -49,13 +49,11 @@
     </div>
 </div>
 
-<h2>
-    Time Left: <span id="timer">300</span> seconds
-</h2>
+<h2 id=timer> Time Left: <span id="timer">300</span> seconds </h2>
 
-<div id="game"></div>
+<div id=game></div>
 
-<script type="module">
+<script type=module>
 #!
     cat game.js
 #!
