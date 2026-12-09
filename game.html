@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang=en>
     <head>
-        <base href=/>
 <meta charset=UTF-8>
 <meta name=viewport content='width=device-width, initial-scale=1'>
 <title>Robmatch </title>
@@ -34,6 +33,7 @@ h1 {
     <h1>Robmatch</h1>
 </header>
 <main>
+    <br>
 <style>
 #game {
     justify-content: center;
@@ -79,7 +79,8 @@ h1 {
     </div>
 </div>
 
-<h2 id=timer> Time Left: <span id=timer>300</span> seconds </h2>
+<h2 id=timerHeader>Time Left: <span id=timer>300</span> seconds</h2>
+<h2 id=lifeHeader>Attempts Left: <span id=lives>4</span></h2>
 
 <div id=game></div>
 
@@ -93,6 +94,7 @@ const usernameInput = document.getElementById("username");
 const startButton = document.getElementById("startButton");
 const game = document.getElementById("game");
 const timerDisplay = document.getElementById("timer");
+const lifeDisplay = document.getElementById("lives");
 const difficultySelect = document.getElementById("difficulty");
 
 // Original cards
@@ -170,7 +172,14 @@ function startGame() {
         const card = document.createElement("button");
 
         card.className = "card";
-        card.textContent = "?";
+        card.textContent = play;
+        let finishedSpawn = false;
+        let cardTimer = setInterval(() => {
+            if (!finishedSpawn) {
+                finishedSpawn = true;
+                card.textContent = "?";
+            }
+        }, 1000);
 
         card.onclick = function() {
 
@@ -208,14 +217,14 @@ function startGame() {
                             });
                     }
                 } else {
-                    if (mismatches >= 3) {
-                        gameOver = true;
-                        startButton.disabled = false;
-                        alert("You used all your attempts. You lost!");
-                    } else {
-                        mismatches++;
-                    }
                     setTimeout(() => {
+                        if (mismatches >= 3) {
+                            gameOver = true;
+
+                        } else {
+                            mismatches++;
+                        }
+                        lifeDisplay.textContent = 4 - mismatches;
                         firstCard.textContent = "?";
                         secondCard.textContent = "?";
                         firstCard = null;
@@ -243,6 +252,11 @@ function startTimer() {
         timer = setInterval(() => {
             if (!gameOver) {
                 seconds--;
+            } else {
+                clearInterval(timer);
+                startButton.disabled = false;
+                alert("You used all your attempts. You lost!");
+                lifeDisplay.textContent = 0;
             }
             timerDisplay.textContent = seconds;
             if (seconds <= 0 && !gameOver) {
@@ -262,7 +276,7 @@ startButton.addEventListener("click", startGame);
 <br>
 <footer>
 		<img src=/assets/img/buttons/bestdesktop.gif height=31></img>		<img src=/assets/img/buttons/drp88x31.gif height=31></img>		<img src=/assets/img/buttons/flash.gif height=31></img>		<img src=/assets/img/buttons/handcoded.gif height=31></img>		<img src=/assets/img/buttons/made_with_evi.gif height=31></img>		<img src=/assets/img/buttons/NoAi_08.svg height=31></img>		<img src=/assets/img/buttons/powered-by-linux.png height=31></img>		<img src=/assets/img/buttons/sothosNow.png height=31></img><p>page compiled with <a href=https://codeberg.org/kalviter/softshell>softshell</a>
-12026-12-08 at 18:38:23 EST
+12026-12-08 at 18:59:52 EST
 </p>
 </footer>
 </body>
